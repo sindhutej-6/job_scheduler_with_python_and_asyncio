@@ -1,0 +1,21 @@
+jobs:
+  - name: job_a
+    command: "echo Job A running"
+    interval: 5
+
+  - name: job_b
+    command: "echo Job B running"
+    interval: 5
+    dependencies:
+      - job_a
+
+  - name: job_c
+    command: "exit 1"
+    interval: 10
+
+  - name: job_d
+    command: "echo Job D running"
+    interval: 10
+    dependencies:
+      - job_b
+      - job_c
